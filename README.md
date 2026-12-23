@@ -1,5 +1,7 @@
 # SaaS Ads Claude Skills
 
+Full guide: [25 Free Claude Skills for Scaling SaaS Paid Ads](https://adlume.co/blog/saas-ads-claude-skills/) on the AdLume blog.
+
 Twenty-five Claude Skills for the most common problems of a SaaS that wants to scale paid acquisition:
 
 - Ads count trials that never pay.
