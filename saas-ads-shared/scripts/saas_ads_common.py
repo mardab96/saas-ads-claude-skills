@@ -68,9 +68,11 @@ def _strip_money(value):
     return _SPACES.sub("", text)
 
 
-def num(value, decimal_comma=False):
+def num(value, decimal_comma=False, count=False):
     """Return a finite, non-negative float or raise ValueError."""
     text = _strip_money(value)
+    if count and not decimal_comma and re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", text):
+        raise ValueError("a count such as %r looks like thousands written with a dot; remove the dot" % str(value))
     if decimal_comma and ("," in text or "." in text):
         if not _EU_FORMS.match(text):
             raise ValueError("with --decimal-comma use 1.200,50 or 1200,50, got %r" % str(value))

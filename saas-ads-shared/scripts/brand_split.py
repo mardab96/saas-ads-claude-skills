@@ -42,7 +42,7 @@ def main():
             if segment not in totals:
                 raise ValueError("segment must be brand or non_brand")
             totals[segment][0] += num(row["spend"], dc)
-            totals[segment][1] += num(row["paying_customers"], dc)
+            totals[segment][1] += num(row["paying_customers"], dc, count=True)
     except ValueError as error:
         print(f"ERROR: needs_data: invalid segment, spend, or customer count ({error})", file=sys.stderr)
         return 2

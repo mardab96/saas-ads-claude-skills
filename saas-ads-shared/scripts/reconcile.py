@@ -46,8 +46,8 @@ def main():
             if not name:
                 raise ValueError("blank source")
             entry = totals.setdefault(name, [0.0, 0.0])
-            entry[0] += num(row["platform_reported"])
-            entry[1] += num(row["billing_count"])
+            entry[0] += num(row["platform_reported"], count=True)
+            entry[1] += num(row["billing_count"], count=True)
     except ValueError as error:
         print(f"ERROR: needs_data: invalid or missing source or count ({error})", file=sys.stderr)
         return 2

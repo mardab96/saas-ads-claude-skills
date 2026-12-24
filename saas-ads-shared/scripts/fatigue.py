@@ -57,7 +57,7 @@ def main():
             days = ads.setdefault(name, {})
             if day in days:
                 raise ValueError("duplicate ad and date")
-            days[day] = (num(row["impressions"]), num(row["clicks"]), num(row["frequency"]))
+            days[day] = (num(row["impressions"], count=True), num(row["clicks"], count=True), num(row["frequency"]))
     except ValueError as error:
         print(f"ERROR: needs_data: invalid row ({error})", file=sys.stderr)
         return 2

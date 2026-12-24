@@ -162,7 +162,7 @@ def main():
                 raise ValueError("period must be before or after, got %r" % period)
             entry = data.setdefault(name, {"before": None, "after": None})
             current = entry[period] or [0.0, 0.0]
-            entry[period] = [current[0] + num(row["spend"], dc), current[1] + num(row["new_paying_customers"], dc)]
+            entry[period] = [current[0] + num(row["spend"], dc), current[1] + num(row["new_paying_customers"], dc, count=True)]
     except (OSError, ValueError) as error:
         print(f"ERROR: needs_data: {error}", file=sys.stderr)
         return 2

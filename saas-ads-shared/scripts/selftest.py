@@ -422,6 +422,18 @@ def main():
     path = temp_csv('source,platform_reported,billing_count\nx,"1,000",800\n')
     code, out, _ = run("reconcile.py", path)
     check("reconcile thousands comma parses", code == 0 and "x\t1000\t800\t1.25\twithin_band" in out, out)
+    window = ["--days-before", "28", "--days-after", "28", "--affordable", "600", "--after-end", "2026-10-26", "--as-of", "2026-11-16", "--trial-days", "14"]
+    for helper, text, *extra in (
+        ("reconcile.py", "source,platform_reported,billing_count\nx,1.620,941\n"),
+        ("reconcile.py", "source,platform_reported,billing_count\nx,941,1.620\n"),
+        ("cac.py", "channel,spend,new_paying_customers\nx,600,1.130\n"),
+        ("brand_split.py", "segment,spend,paying_customers\nbrand,600,1.130\nnon_brand,600,900\n"),
+        ("marginal_cac.py", "channel,period,spend,new_paying_customers\nx,before,600,1.130\nx,after,900,1.300\n", *window),
+        ("fatigue.py", "date,ad,impressions,clicks,frequency\n2026-11-01,x,4.512,100,1.2\n"),
+        ("fatigue.py", "date,ad,impressions,clicks,frequency\n2026-11-01,x,4512,1.234,1.2\n"),
+    ):
+        code, out, err = run(helper, temp_csv(text), *extra)
+        check(f"{helper} stops on a count with a dot between thousands", code == 2 and "remove the dot" in err, out + err)
 
     code, out, _ = run("cac_recovery.py", "--cac", "480", "--arpa", "79", "--gross-margin", "0.8", "--monthly-churn", "0.04")
     check("recovery sample", code == 0 and "simple_payback_months:\t7.6" in out and "churn_adjusted_payback_months:\t8.9" in out and "T05_verdict:\tok" in out, out)

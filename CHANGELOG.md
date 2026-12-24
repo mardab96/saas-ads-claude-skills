@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.5] - 2026-12-24
+
+### Fixed
+
+- Scripts now stop instead of guessing when a count has a dot between thousands, such as `1.234` customers, and ask you to remove the dot. Before, they read 1.234 customers instead of 1234.
+
 ## [1.2.4] - 2026-12-23
 
 ### Fixed

@@ -95,7 +95,7 @@ def main():
             name = name_or_unattributed(row["channel"])
             entry = totals.setdefault(pools.get(name, name), [0.0, 0.0])
             entry[0] += num(row["spend"], dc)
-            entry[1] += num(row["new_paying_customers"], dc)
+            entry[1] += num(row["new_paying_customers"], dc, count=True)
     except ValueError as error:
         print(f"ERROR: needs_data: invalid or missing spend or customer count ({error})", file=sys.stderr)
         return 2
