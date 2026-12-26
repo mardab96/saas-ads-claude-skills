@@ -118,7 +118,9 @@ Every numeric rule lives in `saas-ads-shared/references/thresholds.md`, with a u
 
 These skills judge a snapshot you export by hand. Lumy is an AI agent that manages your ad campaigns in Slack. He works on the same areas: your site and offer, tracking, Google Ads, and Meta Ads. He connects to your Google Ads and Meta Ads accounts, checks them every 30 minutes, 24/7, and every change needs your approval.
 
-Start Lumy for $10 for 7 days: https://app.adlume.co
+Start a 7-day free trial of Lumy: https://app.adlume.co
+
+Card required. 7 days free, then $89 a month or $828 a year. Cancel anytime.
 
 ## License
 
